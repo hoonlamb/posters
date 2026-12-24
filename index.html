@@ -5,10 +5,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2308080a%22/%3E%3Crect x=%229%22 y=%225.5%22 width=%2214%22 height=%2219%22 rx=%221.5%22 fill=%22%23f6f6f4%22/%3E%3Crect x=%229%22 y=%2226.5%22 width=%229%22 height=%222%22 rx=%221%22 fill=%22%23f6f6f4%22 opacity=%22.55%22/%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="11~12월 대학 미술·디자인 졸업전시 포스터를 날짜·장소·지도와 함께 한 판에 모았어요. 미술관·갤러리 전시도 포스터로 골라 보세요.">
+<meta name="description" content="지금 열리는 미술·디자인 전시를 포스터로 골라 보세요. 기간·장소·지도를 한 판에 모았어요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="전시 포스터 아카이브">
-<meta property="og:description" content="11~12월 대학 미술·디자인 졸업전시 포스터를 날짜·장소·지도와 함께 한 판에 모았어요. 미술관·갤러리 전시도 포스터로 골라 보세요.">
+<meta property="og:description" content="지금 열리는 미술·디자인 전시를 포스터로 골라 보세요. 기간·장소·지도를 한 판에 모았어요.">
 <meta property="og:url" content="https://poster-archive.pages.dev/">
 <meta property="og:image" content="https://poster-archive.pages.dev/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,6 +24,8 @@
   --text:#f6f6f4; --dim:rgba(246,246,244,.64); --faint:rgba(246,246,244,.38); --accent:#fff; --accent-ink:#0a0a0b;
   --glass:rgba(18,18,20,.52); --blur:blur(22px) saturate(150%);
   --font:"J직지고딕",JJGothic,Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;
+  --c-end:#ff9a88; --c-soon:#c9c9cf; --sk:#171718; --sheet:rgba(14,14,16,.96); /* 마감·예정·그림 자리·불투명 판 */
+  --tap:44px; /* 손가락으로 누르는 최소 크기 */
   --ease:cubic-bezier(.2,.8,.2,1);
   --side:244px; --top:48px; --scope:54px; --hist:44px;
 }
@@ -105,14 +107,14 @@ select.pill{padding:0 10px;appearance:none;-webkit-appearance:none;cursor:pointe
 .sec h2 span{font-weight:400;color:var(--dim)}
 .grid{position:relative}
 .card{position:absolute;left:0;top:0;display:block;overflow:hidden;border-radius:4px;background:var(--panel);cursor:pointer;border:0;padding:0;transform-origin:0 0;will-change:transform}
-.card{background:linear-gradient(100deg,#171718 30%,#212123 50%,#171718 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
+.card{background:linear-gradient(100deg,var(--sk) 30%,#212123 50%,var(--sk) 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
 .card.lo{animation:none;background:var(--panel)}
 @keyframes sk{to{background-position:-200% 0}}
 .card img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s,filter .22s,transform .5s var(--ease)}
 .card img.ok{opacity:1}
 .card.hs img{height:calc(100% - 24px)}
 .card .st{position:absolute;left:0;right:0;bottom:0;z-index:1;height:24px;padding:0 2px;background:var(--bg);font-size:11.5px;line-height:24px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-variant-numeric:tabular-nums}
-.card .st.on{color:#f0f0ee;font-weight:600}.card .st.soon{color:#c9c9cf}.card .st.end{color:#ff9a88;font-weight:600}
+.card .st.on{color:#f0f0ee;font-weight:600}.card .st.soon{color:var(--c-soon)}.card .st.end{color:var(--c-end);font-weight:600}
 .card .st::before{content:'';display:inline-block;width:6px;height:6px;margin:0 6px 1px 1px;border-radius:50%;vertical-align:middle;background:currentColor;opacity:.9}
 .card .st.soon::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}.card .st:not(.on):not(.soon):not(.end)::before{opacity:.45}
 @media (prefers-reduced-motion:reduce){.card,.dimg img.sk,.mi img.sk{animation:none}}
@@ -444,7 +446,7 @@ body.dopen .mapv{right:var(--dw)}
 #mcard .mall{margin-left:auto;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:none;color:#fff;font:inherit;font-size:12px;font-weight:600;cursor:pointer}#mcard .mall:hover{background:#fff;color:#08080a}
 .mstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .mi{flex:none;display:block;text-align:left}
-.mi img{display:block;border-radius:3px;background:#171718;object-fit:cover}
+.mi img{display:block;border-radius:3px;background:var(--sk);object-fit:cover}
 .mi b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:11.5px;line-height:1.35;font-weight:600;word-break:keep-all;min-height:2.7em} /* 제목이 한 줄이어도 상태 칩 높이가 맞게 */
 .mi i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .mi em,.oi em{display:inline-block;margin-top:5px;padding:1px 7px;border-radius:999px;font-style:normal;font-size:10.5px;font-weight:600;line-height:16px;font-variant-numeric:tabular-nums;border:1px solid var(--line2);color:var(--dim)}
@@ -468,7 +470,7 @@ body.dopen .mapv{right:var(--dw)}
   body.dopen .mapv{right:0;bottom:46vh}
 }
 /* 뼈대(Skullet 원리): 크기는 미리 알고, 빨리 뜨면 안 보이고, 늦으면 같은 모양으로 깜빡 */
-.dimg img.sk,.mi img.sk{background:linear-gradient(100deg,#171718 30%,#2a2a2d 50%,#171718 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
+.dimg img.sk,.mi img.sk{background:linear-gradient(100deg,var(--sk) 30%,#2a2a2d 50%,var(--sk) 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
 .dimg img.sk{filter:blur(1.5px)}
 /* 직접 그린 지도 */
 #mapc{position:absolute;inset:0;z-index:0;background:#08080a;touch-action:none;cursor:grab;overflow:hidden}
@@ -545,18 +547,18 @@ body.dopen .mapv{right:var(--dw)}
 .ozoom{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);font-size:12px;color:var(--text);transition:background .15s}
 .ozoom:hover{background:rgba(255,255,255,.1)}
 .obody{flex:1 1 auto;min-height:0;overflow:auto;padding:4px 16px 16px;scrollbar-width:thin}
-.obody h4{position:sticky;top:0;z-index:2;margin:0 -16px;padding:12px 16px 8px;font-size:12px;font-weight:600;background:linear-gradient(rgba(14,14,16,.96) 70%,rgba(14,14,16,0))}
+.obody h4{position:sticky;top:0;z-index:2;margin:0 -16px;padding:12px 16px 8px;font-size:12px;font-weight:600;background:linear-gradient(var(--sheet) 70%,rgba(14,14,16,0))}
 .obody h4 span{font-weight:400;color:var(--faint);margin-left:4px}
 .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px 9px;align-items:start}
 .oi{display:block;text-align:left}
-.oimg{display:block;overflow:hidden;border-radius:3px;background:#171718}
+.oimg{display:block;overflow:hidden;border-radius:3px;background:var(--sk)}
 .oimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
 .oi:hover .oimg img{transform:scale(1.03)}
 .oi b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:11.5px;line-height:1.35;font-weight:600;word-break:keep-all}
 .oi i{display:block;margin-top:1px;font-style:normal;font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .oi.past .oimg{opacity:.5}
 .oi.sel .oimg{outline:2px solid #fff;outline-offset:-2px}
-.oimg img.sk{background:linear-gradient(100deg,#171718 30%,#2a2a2d 50%,#171718 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
+.oimg img.sk{background:linear-gradient(100deg,var(--sk) 30%,#2a2a2d 50%,var(--sk) 70%) 0 0/200% 100%;animation:sk 1.3s linear .18s infinite}
 @media (max-width:860px){#mover{right:8px;left:8px;width:auto;top:88px;bottom:auto;max-height:calc(100% - 96px)}}
 /* 전시 추가하기 */
 #addm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
@@ -593,7 +595,7 @@ body.dopen .mapv{right:var(--dw)}
 @media (max-width:640px){.am .body{grid-template-columns:1fr}.drop{aspect-ratio:4/3}}
 /* 상세 패널 2차: 제목을 크게, 정보는 포스터 바로 아래, 아래쪽엔 같은 곳의 다른 전시와 바로가기 */
 .drawer{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.dhead{position:sticky;top:0;z-index:4;background:rgba(14,14,16,.96);align-items:flex-start;padding:14px var(--dp) 12px}
+.dhead{position:sticky;top:0;z-index:4;background:var(--sheet);align-items:flex-start;padding:14px var(--dp) 12px}
 .dt{flex:1;min-width:0}
 .dhead .dsub{margin:0 0 5px;font-size:11.5px;font-weight:500;color:var(--dim)}
 .dhead h2{margin:0;font-size:17px;line-height:1.35;font-weight:700;color:#fff;-webkit-line-clamp:3}
@@ -606,11 +608,11 @@ body.dopen .mapv{right:var(--dw)}
 .drel h5 span{font-weight:400;color:var(--faint)}
 .drs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
 .drs::-webkit-scrollbar{display:none}
-.rt{flex:none;height:64px;overflow:hidden;border-radius:3px;background:#171718;opacity:.8;transition:opacity .15s,transform .2s var(--ease)}
+.rt{flex:none;height:64px;overflow:hidden;border-radius:3px;background:var(--sk);opacity:.8;transition:opacity .15s,transform .2s var(--ease)}
 .rt img{display:block;height:100%;width:auto}
 .rt:hover{opacity:1;transform:translateY(-2px)}
 .rt.past{opacity:.45}
-.dfoot{margin:0 calc(var(--dp) * -1);padding:10px var(--dp);border-top:1px solid var(--line);position:sticky;bottom:0;background:rgba(14,14,16,.96);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dfoot{margin:0 calc(var(--dp) * -1);padding:10px var(--dp);border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--sheet);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .dlinks{display:flex;align-items:center;gap:6px}
 .dlk{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);font-size:12px;color:var(--text);text-decoration:none;transition:background .15s}
 .dlk:hover{background:rgba(255,255,255,.1)}
@@ -720,7 +722,7 @@ body[data-tab=cal] .main{padding-bottom:22px}
 /* 필터 줄: 구분 | 상태 | 조건 … 정렬. 상태 표시는 카드 아래 줄과 같은 모양 */
 .gsep{flex:none;width:1px;height:14px;background:var(--line2)}
 #quick .pill::before{content:'';flex:none;width:6px;height:6px;margin-right:6px;border-radius:50%;background:currentColor;opacity:.9}
-#quick .pill[data-q=ending]::before{background:#ff9a88;opacity:1}
+#quick .pill[data-q=ending]::before{background:var(--c-end);opacity:1}
 #quick .pill[data-q=soon]::before{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
 #quick .pill[data-q=past]::before{opacity:.4}
 .sortw{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--dim)}
@@ -748,7 +750,7 @@ body[data-tab=cal] .main{padding-bottom:22px}
 .today button:hover{color:#fff}
 .today button:hover svg,.today button:focus-visible svg{opacity:1;transform:none}
 .today button.grad b{color:var(--c-grad)}
-.today button.end b{color:#ff9a88}
+.today button.end b{color:var(--c-end)}
 @media (max-width:860px){
   .intro{margin-bottom:16px}
   .intro b.it{font-size:18px}
@@ -762,7 +764,7 @@ body[data-tab=cal] .main{padding-bottom:22px}
 }
 /* 상세 바닥: 가는 곳 하나를 크게, 나머지는 글자 버튼. 패널 맨 아래에 붙는다 */
 .dmeta{padding-bottom:12px}
-.dfoot{display:block;margin:auto 0 0;padding:12px var(--dp) 12px;position:sticky;bottom:0;border-top:1px solid var(--line);background:rgba(14,14,16,.96);font-size:12px;color:var(--faint)}
+.dfoot{display:block;margin:auto 0 0;padding:12px var(--dp) 12px;position:sticky;bottom:0;border-top:1px solid var(--line);background:var(--sheet);font-size:12px;color:var(--faint)}
 .dgo{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;margin-bottom:6px;border-radius:10px;background:#fff;color:#08080a;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .15s,transform .2s var(--ease)}
 .dgo:hover{background:rgba(255,255,255,.86)}
 .dgo:active{transform:scale(.985)}
@@ -771,7 +773,7 @@ body[data-tab=cal] .main{padding-bottom:22px}
 .dlk{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0;border:0;border-radius:0;background:none;font-size:12.5px;color:var(--dim);text-decoration:none;white-space:nowrap;transition:color .15s}
 .dlk:hover{background:none;color:#fff}
 .dst{margin-left:6px;font-weight:600}
-.dst.on{color:var(--text)}.dst.soon{color:#c9c9cf}.dst.end{color:#ff9a88}
+.dst.on{color:var(--text)}.dst.soon{color:var(--c-soon)}.dst.end{color:var(--c-end)}
 @media (pointer:coarse){.dlk{min-height:40px}.dgo{height:44px}}
 @media (max-width:480px){.dfoot{flex-wrap:nowrap}.dlinks{width:auto;justify-content:flex-end}}
 /* 폰 상세 시트: 내용만큼만 올라오고, 포스터는 왼쪽에 작게, 가는 곳 버튼은 아래에 길게 */
@@ -792,16 +794,42 @@ body[data-tab=cal] .main{padding-bottom:22px}
 .sideh + h3{margin-top:0}
 @media (max-width:860px){
   .side{padding-top:0}
-  .sideh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -20px 14px;padding:0 20px;height:52px;flex:none;border-bottom:1px solid var(--line);background:rgba(14,14,16,.96)}
+  .sideh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;margin:0 -20px 14px;padding:0 20px;height:52px;flex:none;border-bottom:1px solid var(--line);background:var(--sheet)}
   .sideh b{font-size:15px;font-weight:700}
   .sideh button{height:40px;padding:0 4px;color:var(--dim)}
 }
+
+/* ---------- 2026-12-24 UX 점검 ---------- */
+#pn{margin-left:4px}
+.search input::-webkit-search-cancel-button{filter:grayscale(1) brightness(2.2)} /* 파란 기본 X 를 흰색 계열로 */
+.dimg{touch-action:pan-y} /* 좌우로 밀면 다음 포스터, 위아래는 시트 스크롤 */
+/* 손가락: 보이는 크기는 그대로 두고 눌리는 자리만 넓힌다 */
+@media (pointer:coarse){
+  .filter-btn,.top .seg button,.scope .seg button,.scope .pill{min-height:var(--tap);position:relative}
+  .filter-btn::after,.top .seg button::after,.scope .seg button::after,.scope .pill::after{content:'';position:absolute;inset:0 -8px}
+  .ib,.iclose{overflow:visible}
+  .dtools .ib,.cnav .ib{position:relative}
+  .dtools .ib::after,.cnav .ib::after,.iclose::after{content:'';position:absolute;inset:-6px}
+  .mapbar button,.sz button{position:relative}
+  .mapbar button::after{content:'';position:absolute;inset:-12px -9px -8px}
+  .sz button::after{content:'';position:absolute;inset:-7px 0}
+  .mreg{top:45px;padding:11px 0}
+  .mreg button{position:relative}
+  .mreg button::after{content:'';position:absolute;inset:-9px -3px}
+  .fld input,.fld select{font-size:16px} /* 16px 보다 작으면 아이폰이 화면을 확대한다 */
+}
+@media (max-width:860px){
+  .search:focus-within{position:absolute;left:var(--pad);right:var(--pad);top:0;height:47px;z-index:3;background:var(--bg)}
+  .search:focus-within input{font-size:16px}
+  .top:has(.search:focus-within) .filter-btn,.top:has(.search:focus-within) .tabs{visibility:hidden}
+}
+@media (min-width:600px) and (max-width:860px){.drawer{grid-template-columns:236px minmax(0,1fr)}} /* 태블릿: 포스터와 정보 사이가 비지 않게 */
 </style>
 </head>
 <body>
 <h1 class="vh">전시 포스터 아카이브</h1>
 <header class="top">
-  <button class="filter-btn" id="fbtn" aria-label="필터 열기">필터</button>
+  <button class="filter-btn" id="fbtn" aria-label="필터 열기" aria-expanded="false" aria-controls="side">필터</button>
   <button class="stog" id="stog" aria-label="왼쪽 필터 닫기" aria-expanded="true" title="왼쪽 필터 열고 닫기"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>
   <label class="search">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
@@ -863,7 +891,7 @@ const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;',
 const fmt = s => s.replace(/-/g,'.');
 const period = d => d.start === d.end ? fmt(d.start) : fmt(d.start)+' ~ '+fmt(d.end);
 
-const ALIAS = {'홍대':'홍익대학교','건대':'건국대학교','한예종':'한국예술종합학교','이대':'이화여자대학교','연대':'연세대학교','고대':'고려대학교','중대':'중앙대학교','숙대':'숙명여자대학교','성대':'성균관대학교','시립대':'서울시립대학교','과기대':'서울과학기술대학교','서울과기대':'서울과학기술대학교','서울여대':'서울여자대학교','동덕':'동덕여자대학교','덕성':'덕성여자대학교','성신':'성신여자대학교','국현':'국립현대미술관','mmca':'국립현대미술관','예당':'예술의전당','ddp':'동대문디자인플라자','세종문화회관':'세종문화회관 미술관','시디':'시각디자인','산디':'산업디자인','공디':'공간디자인','패디':'패션디자인'};
+const ALIAS = {'졸전':'졸업전시','홍대':'홍익대학교','건대':'건국대학교','한예종':'한국예술종합학교','이대':'이화여자대학교','연대':'연세대학교','고대':'고려대학교','중대':'중앙대학교','숙대':'숙명여자대학교','성대':'성균관대학교','시립대':'서울시립대학교','과기대':'서울과학기술대학교','서울과기대':'서울과학기술대학교','서울여대':'서울여자대학교','동덕':'동덕여자대학교','덕성':'덕성여자대학교','성신':'성신여자대학교','국현':'국립현대미술관','mmca':'국립현대미술관','예당':'예술의전당','ddp':'동대문디자인플라자','세종문화회관':'세종문화회관 미술관','시디':'시각디자인','산디':'산업디자인','공디':'공간디자인','패디':'패션디자인'};
 function hayOf(d) {
   const ms = []; let [y, m] = d.start.slice(0,7).split('-').map(Number); const e = d.end.slice(0,7);
   for (let i = 0; i < 14; i++) { const k = `${y}-${String(m).padStart(2,'0')}`; ms.push(`${y}년 ${m}월`, `${m}월`, `${y}.${String(m).padStart(2,'0')}`); if (k >= e) break; if (++m > 12) { m = 1; y++; } }
@@ -925,8 +953,8 @@ function updateScope() {
   document.querySelectorAll('#quick .pill').forEach(b => { b.setAttribute('aria-pressed', S.quick===b.dataset.q); b.querySelector('.n').textContent = qn[b.dataset.q]; });
   const gc = tally('genre','genre'), gp = $('#gPop');
   const tc = {}; apply('tag').forEach(d => tagList(d).forEach(t => tc[t] = (tc[t]||0)+1));
-  gp.innerHTML = ['회화·드로잉','조각·설치','사진','영상·미디어','디자인·건축','기타'].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${S.genre.has(g)}">${g} ${gc[g]||0}</button>`).join('') + '<hr>' +
-    ['개인전','기획전','특별전','무료'].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${S.tag.has(t)}">${t} ${tc[t]||0}</button>`).join('');
+  keepFocus(gp, () => gp.innerHTML = ['회화·드로잉','조각·설치','사진','영상·미디어','디자인·건축','기타'].map(g=>`<button class="chip" data-g="${g}" aria-pressed="${S.genre.has(g)}">${g} ${gc[g]||0}</button>`).join('') + '<hr>' +
+    ['개인전','기획전','특별전','무료'].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${S.tag.has(t)}">${t} ${tc[t]||0}</button>`).join(''));
   $('#gBtn').setAttribute('aria-pressed', S.genre.size+S.tag.size>0); $('#gBtn .n').textContent = (S.genre.size+S.tag.size) || '';
   $('#sort').value = S.sort;
   requestAnimationFrame(() => { moveThumb($('#segCat')); moveThumb($('#segFee')); });
@@ -943,10 +971,17 @@ $('#scope').addEventListener('click', e => {
   update();
 });
 
+/* 안을 통째로 다시 그려도 키보드 위치가 남게 */
+function keepFocus(root, draw) {
+  const a = document.activeElement, k = a && root.contains(a) && a !== root ? (a.id ? '#' + CSS.escape(a.id) : ['i','gc','more','g','t'].filter(x => a.dataset[x] !== undefined).map(x => `[data-${x}="${CSS.escape(a.dataset[x])}"]`)[0]) : '';
+  draw(); if (k) root.querySelector(k)?.focus({preventScroll:true});
+}
 /* ---------- 사이드바 ---------- */
-function renderSide() {
+function renderSide() { keepFocus($('#side'), drawSide); }
+function drawSide() {
   const ic = tally('inst','inst'), gc = tally('genre','genre');
-  const catOf = {}; D.forEach(d => catOf[d.inst] = d.cat);
+  const catN = {}, catOf = {}; D.forEach(d => { const m = catN[d.inst] = catN[d.inst] || {}; m[d.cat] = (m[d.cat]||0)+1; });
+  Object.keys(catN).forEach(n => catOf[n] = S.cat || Object.entries(catN[n]).sort((a,b) => b[1]-a[1])[0][0]);
   const groups = CATS.map(c => [c, Object.entries(ic).filter(([n]) => catOf[n]===c).sort((a,b)=>b[1]-a[1])]).filter(g => g[1].length);
   const rows = ([n,c]) => `<button class="row" data-i="${esc(n)}" aria-pressed="${S.inst.has(n)}"><span class="dot"></span><span class="nm">${esc(n)}</span><span class="n">${c}</span></button>`;
   const allFolded = groups.length && groups.every(([c]) => COLL.has(c));
@@ -964,7 +999,7 @@ function renderSide() {
 $('#side').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
-  if (b.id==='sidex') { $('#side').classList.remove('on'); $('#scrim').classList.remove('on'); return; }
+  if (b.id==='sidex') { sideClose(); return; }
   if (b.id==='foldall') { const all = CATS.every(c => COLL.has(c)); CATS.forEach(c => all ? COLL.delete(c) : COLL.add(c)); saveColl(); renderSide(); return; }
   else if (b.dataset.gc !== undefined) { const c = b.dataset.gc; COLL.has(c) ? COLL.delete(c) : COLL.add(c); saveColl(); renderSide(); return; }
   else if (b.dataset.more !== undefined) { const c = b.dataset.more; OPEN.has(c) ? OPEN.delete(c) : OPEN.add(c); renderSide(); return; }
@@ -1054,12 +1089,12 @@ const SEASONS = [
   { months: [10, 11, 12], title: '지금은 졸업전시 시즌이에요',
     label: '안 끝난 졸업 전시', count: d => d.cat === '졸업 전시' && d.st !== '종료', go: () => { S.cat = '졸업 전시'; S.sort = 'now'; } },
 ];
-function curSeason() { const m = new Date().getMonth() + 1; return SEASONS.find(x => x.months.includes(m)) || null; }
+function curSeason() { const m = new Date().getMonth() + 1; return SEASONS.find(x => x.months.includes(m) && D.some(x.count)) || null; } // 달이 맞아도 열린 전시가 없으면 시즌이 끝난 것
 // 오늘 기준 숫자 네 칸. 0건인 칸은 빼고, 누르면 그 조건으로 보드를 거른다
 const INTRO_GO = {
   today: () => { S.quick = 'today'; },
-  week: () => { S.quick = 'week'; S.sort = 'end'; },
-  open: () => { S.quick = 'open'; S.sort = 'end'; },
+  week: () => { S.quick = 'week'; S.sort = 'now'; },
+  open: () => { S.quick = 'open'; S.sort = 'now'; },
   season: () => { const se = curSeason(); if (se) se.go(); },
 };
 function introHtml() {
@@ -1083,9 +1118,9 @@ function renderBoard() {
   if (S.quick==='today') af.push(['quick', '오늘 개막']);
   if (S.quick==='week') af.push(['quick', '이번 주에 끝나는 전시']);
   if (S.fee) { const unk = apply('fee').filter(d => !d.fee).length; af.push(['fee', `무료로 확인된 전시만${unk ? ` (요금 모름 ${unk}건 빠짐)` : ''}`]); }
-  let h = af.length ? `<div class="active-filters">${af.map(([k,l])=>`<button class="af" data-x="${k}">${esc(l)} 해제</button>`).join('')}</div>` : '';
+  let h = af.length ? `<div class="active-filters">${af.map(([k,l])=>`<button class="af" data-x="${k}" aria-label="${esc(l)} 조건 해제">${esc(l)}<svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10"/></svg></button>`).join('')}</div>` : '';
   if (!anyFilter() && !INTRO_OFF) h = introHtml() + h;
-  else if (S.cat === '졸업 전시' && !S.q) { h = `<p class="gradband"><b>전시 포스터 아카이브</b>11~12월 대학 졸업전시 포스터를 날짜·지도와 함께 모았어요.</p>` + h; }
+  else if (S.cat === '졸업 전시' && !S.q) { h = `<p class="gradband"><b>전시 포스터 아카이브</b>${D.some(d => d.cat === '졸업 전시' && d.st !== '종료') ? '11~12월 대학 졸업전시 포스터를 날짜·지도와 함께 모았어요.' : '지금 열린 졸업전시는 없어요. 지난 졸업전시 포스터를 모아 뒀어요.'}</p>` + h; }
   if (!list.length) { $('#main').innerHTML = h + `<div class="empty">조건에 맞는 전시가 없어요. 필터를 하나씩 풀어 보세요.<br><button class="reset" id="reset2" style="width:auto;margin-top:14px">필터 초기화</button></div>`; return; }
   if (S.sort==='now') {
     const by = {'진행중':[], '예정':[], '종료':[]}; list.forEach(d => by[d.st].push(d));
@@ -1325,7 +1360,7 @@ $('#main').addEventListener('click', e => {
 });
 
 /* ---------- 상세: 딤 없이 오른쪽에 붙고, 보드는 그대로 보이고 스크롤된다 ---------- */
-let cur = null, curList = [], LASTCARD = null;
+let cur = null, curList = [], LASTCARD = null, DRNAV = '';
 function fit(d, box) {
   const ph = innerWidth <= 860; // 폰 시트는 포스터 높이만큼만 올라온다
   const aw = box.width - (ph ? 14 : 76), ah = ph ? Math.min(innerHeight * .36, 300) : box.height - 24;
@@ -1347,7 +1382,7 @@ function markSel() {
 function openDrawer(id, opts) {
   opts = opts || {};
   const d = byId[id]; if (!d) return;
-  const wasOpen = cur !== null; cur = id; syncHash(!wasOpen && !opts.nopush ? {dr:1} : false);
+  const wasOpen = cur !== null, dhad = $('#drawer').contains(document.activeElement), dfid = dhad ? document.activeElement.id : ''; cur = id; if (!wasOpen) DRNAV = navState(); syncHash(!wasOpen && !opts.nopush ? {dr:1} : false);
   curList = opts.list || (S.tab==='pins' ? PINS.map(i=>byId[i]).filter(Boolean) : sorted(apply()));
   const pinned = PINS.includes(id), dd = $('#drawer');
   const feeLine = d.fee==='무료' ? '무료' : d.fee==='유료' ? '유료' + (d.feeText && d.feeText.length <= 40 ? ' · ' + esc(d.feeText) : '') : '정보 없음 · 전시 상세에서 확인해요';
@@ -1363,7 +1398,7 @@ function openDrawer(id, opts) {
       <button class="ib" id="dpin" aria-pressed="${pinned}" aria-label="${pinned?'핀 해제':'핀 고정'}" title="${pinned?'핀 해제':'핀 고정'}"><svg class="pi" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5.6 1.8h4.8l-.7 4.3 2.7 2.6H3.6l2.7-2.6z"/><path d="M8 8.7v5.5"/></svg></button>
       <button class="ib" id="dc" aria-label="닫기" title="닫기 (Esc)"><svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div></div>
     <div class="dimg"><button class="nav l" id="dp" aria-label="이전"${idx<=0?' disabled':''}><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg></button>
-      <img id="dimg" class="sk" src="${esc(d.th||d.img)}" alt="${esc(d.title)} 포스터">
+      <img id="dimg" class="sk" draggable="false" src="${esc(d.th||d.img)}" alt="${esc(d.title)} 포스터">
       <button class="nav r" id="dn" aria-label="다음"${idx<0||idx>=curList.length-1?' disabled':''}><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l5 5-5 5"/></svg></button></div>
     <div class="dmeta" id="dmeta">
       <dl><dt>기간</dt><dd><span class="dper">${(() => { const y = TODAY.slice(0,4), f = s => s.slice(0,4) === y ? fmt(s).slice(5) : fmt(s); return d.start === d.end ? f(d.start) : f(d.start)+' ~ '+(d.start.slice(0,4) === d.end.slice(0,4) ? fmt(d.end).slice(5) : fmt(d.end)); })()}</span> <b class="dst ${mstat(d)[0]}">${mstat(d)[2]}</b></dd>
@@ -1380,10 +1415,11 @@ function openDrawer(id, opts) {
   dd.querySelector('.drs')?.addEventListener('click', e => { const b = e.target.closest('[data-rel]'); if (b) openDrawer(b.dataset.rel, {list:[d, ...rel].sort(byR)}); });
   const mb = $('#dmap'); if (mb) mb.onclick = () => showOnMap(d);
   const cb = $('#dcopy'); if (cb) cb.onclick = () => { syncHash(); const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('링크를 복사했어요'), () => toast('복사하지 못했어요. 주소창의 주소를 써 주세요')); };
-  { const di = $('.dimg'); let sx = null; di.onpointerdown = e => { sx = e.clientX; }; di.onpointerup = e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }; }
+  { const di = $('.dimg'); let sx = null; di.onpointerdown = e => { sx = e.clientX; di.dataset.sw = ''; }; di.onpointerup = e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) { di.dataset.sw = '1'; step(dx < 0 ? 1 : -1); setTimeout(() => { const n = $('.dimg'); if (n) n.dataset.sw = ''; }, 350); const n = $('.dimg'); if (n) n.dataset.sw = '1'; } }; }
   const del = $('#ddel'); if (del) del.onclick = () => { if (del.dataset.s) { delUx(id); return; } del.dataset.s = 1; del.textContent = '정말 삭제'; setTimeout(() => { if (del.isConnected) { del.dataset.s = ''; del.textContent = '삭제'; } }, 3000); };
   $('#dp').onclick = () => step(-1); $('#dn').onclick = () => step(1);
   $('#dpin').onclick = () => { togglePin(id); openDrawer(id, {quiet:true, list:curList}); };
+  if (dhad) { const f = dfid && document.getElementById(dfid); (f && !f.disabled ? f : $('#dc')).focus({preventScroll:true}); }
   if (!wasOpen) relayout();
   markSel();
   const sel = document.querySelector(`#main .card[data-id="${id}"]`);
@@ -1394,7 +1430,7 @@ function openDrawer(id, opts) {
   else if (img.complete && img.naturalWidth) img.classList.remove('sk'); else { img.onload = img.onerror = () => img.classList.remove('sk'); }
   const go = d.ig || (d.url && !d.ul ? d.url : ''); // 포스터를 누르면 이미지 파일 대신 학과 인스타·전시 페이지로
   img.style.cursor = go ? 'pointer' : 'zoom-in'; img.title = d.ig ? '학과 인스타에서 보기' : go ? '전시 페이지에서 보기' : '원본 크게 보기';
-  img.onclick = () => window.open(go || d.img, '_blank', 'noopener');
+  img.onclick = () => { if ($('.dimg').dataset.sw) return; window.open(go || d.img, '_blank', 'noopener'); };
   img.style.width = f.w+'px'; img.style.height = f.h+'px';
   if (RM || opts.quiet) return;
   if (wasOpen) {
@@ -1410,7 +1446,10 @@ function showOnMap(d) {
 function step(k) { const i = curList.findIndex(x=>x.id===cur); const n = curList[i+k]; if (n) openDrawer(n.id, {dir:k, list:curList}); }
 function closeDrawer(o) {
   if (cur===null) return;
-  if (!(o && o.pop) && history.state && history.state.dr) { history.back(); return; } // 상세를 열며 쌓은 기록이면 뒤로가기로 닫는다(popstate 가 닫음)
+  if (!(o && o.pop) && history.state && history.state.dr) {
+    if (DRNAV === navState()) { history.back(); return; }
+    try { history.replaceState(null, ''); } catch (e) {} // 여는 동안 필터를 바꿨으면 뒤로 가지 않고 그 자리에서 닫는다(뒤로 가면 필터가 풀림)
+  } // 상세를 열며 쌓은 기록이면 뒤로가기로 닫는다(popstate 가 닫음)
   cur = null; syncHash();
   const dd = $('#drawer');
   if (dd.contains(document.activeElement) && LASTCARD) { const c = document.querySelector(`#main .card[data-id="${LASTCARD}"]`); if (c) c.focus({preventScroll:true}); }
@@ -1430,7 +1469,7 @@ function togglePin(id) {
     if (adding) { const p = document.createElement('span'); p.className = 'pin'; p.innerHTML = '<svg class="pi" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5.6 1.8h4.8l-.7 4.3 2.7 2.6H3.6l2.7-2.6z"/><path d="M8 8.7v5.5"/></svg>'; c.appendChild(p); if (!RM) p.animate([{transform:'scale(0)'},{transform:'scale(1.8)'},{transform:'scale(1)'}], {duration:420, easing:EASE}); }
   }
 }
-$('#scrim').onclick = () => { $('#side').classList.remove('on'); $('#scrim').classList.remove('on'); };
+$('#scrim').onclick = () => sideClose();
 
 /* ---------- 지도: 직접 그린 흑백 지도(OSM 도로·한강·지하철 + 통계청 행정구역). 전시장마다 핀, 올리면 포스터 ---------- */
 let MG = null, MGS = 'idle', MQ = [], MSTICK = null, MCUR = [], mHide = 0, mHov = 0, SHOWPAST = false, MVEN = [];
@@ -2019,18 +2058,21 @@ $('#tabs').addEventListener('click', e => {
   if (!RM && S.tab!=='map') $('#main').animate([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}], {duration:300, easing:EASE});
 });
 $('#q').addEventListener('input', e => { S.q = e.target.value; update(); });
-$('#fbtn').onclick = () => { $('#side').classList.add('on'); $('#scrim').classList.add('on'); };
+const sideOpen = () => { $('#side').classList.add('on'); $('#scrim').classList.add('on'); $('#fbtn').setAttribute('aria-expanded', 'true'); $('#sidex')?.focus({preventScroll:true}); };
+const sideClose = () => { $('#side').classList.remove('on'); $('#scrim').classList.remove('on'); $('#fbtn').setAttribute('aria-expanded', 'false'); $('#fbtn').focus({preventScroll:true}); };
+$('#fbtn').onclick = sideOpen;
 const setSide = (cl, save) => { document.body.classList.toggle('sidecl', cl); const b = $('#stog'); b.setAttribute('aria-expanded', String(!cl)); b.setAttribute('aria-label', cl ? '왼쪽 필터 열기' : '왼쪽 필터 닫기'); if (save) { try { localStorage.setItem('sideClosed', cl ? '1' : ''); } catch (e) {} window.dispatchEvent(new Event('resize')); requestAnimationFrame(thumbs); } };
 try { if (localStorage.getItem('sideClosed') === '1') setSide(true); } catch (e) {}
 $('#stog').onclick = () => setSide(!document.body.classList.contains('sidecl'), true);
 document.addEventListener('keydown', e => {
+  const typing = !!e.target.closest?.('input,select,textarea,#hist'); // 글 쓰는 칸·월 눈금에서는 방향키가 상세를 넘기지 않게
   if (ADDOPEN) { if (e.key==='Escape') closeAdd(); return; }
   if (e.key==='/' && document.activeElement.tagName!=='INPUT') { e.preventDefault(); $('#q').focus(); }
-  else if (e.key==='Escape') { if (cur!==null) closeDrawer(); else if (MOV) closeOver(); else if (MSTICK) { MSTICK = null; hideCard(); } else if (document.activeElement===$('#q')) $('#q').blur(); }
+  else if (e.key==='Escape') { if ($('#side').classList.contains('on')) sideClose(); else if (cur!==null) closeDrawer(); else if (MOV) closeOver(); else if (MSTICK) { MSTICK = null; hideCard(); } else if (document.activeElement===$('#q')) $('#q').blur(); }
   else if ((e.key==='+' || e.key==='=') && document.activeElement.tagName!=='INPUT') zStep(1);
   else if (e.key==='-' && document.activeElement.tagName!=='INPUT') zStep(-1);
-  else if (cur!==null && e.key==='ArrowRight') step(1);
-  else if (cur!==null && e.key==='ArrowLeft') step(-1);
+  else if (cur!==null && !typing && e.key==='ArrowRight') step(1);
+  else if (cur!==null && !typing && e.key==='ArrowLeft') step(-1);
 });
 $('#pn').textContent = PINS.length;
 zBtns();
